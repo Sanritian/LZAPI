@@ -13,7 +13,7 @@ docker compose up -d --build
 - 端口冲突时：`LZAPI_PORT=8080 docker compose up -d --build`
 - 查看日志：`docker compose logs -f lanzouapi`；停止并移除容器：`docker compose down`。
 
-Docker 镜像已包含 PHP 和 `curl` 扩展，无需在宿主机安装 PHP。修改源码后重新执行构建命令即可。缓存留在容器内，重建容器时不保留。默认仅绑定本机；原版接口会请求用户提供的 URL，且未验证上游 TLS 证书，不要直接暴露到公网。
+Docker 镜像已包含 PHP 和 `curl` 扩展，无需在宿主机安装 PHP。修改源码后重新执行构建命令即可。缓存留在容器内，重建容器时不保留。Compose 默认监听 `0.0.0.0:8001`；只在本机开发时，可在 `.env` 中设 `LZAPI_HOST=127.0.0.1` 再启动。接口会请求用户提供的 URL，且未验证上游 TLS 证书，请限制外部访问来源。
 
 ## 本机 PHP
 

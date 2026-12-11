@@ -2,5 +2,5 @@ services:
   lanzouapi:
     build: .
     ports:
-      - "127.0.0.1:${LZAPI_PORT:-8001}:80"
+      - "${LZAPI_HOST:-0.0.0.0}:${LZAPI_PORT:-8001}:80"
     restart: unless-stopped
