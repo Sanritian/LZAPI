@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>蓝奏云直链解析 · LanzouAPI</title>
+    <link rel="stylesheet" href="resolver.css">
+    <script src="resolver.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <span class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 15.5a3.5 3.5 0 0 1 .7-6.9 5.4 5.4 0 0 1 10.3.1 3.4 3.4 0 0 1 1 6.8M12 12v8m-3-3 3 3 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> LanzouAPI</span>
+            <span class="edition">文件分享工具</span>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="intro" aria-labelledby="title">
+            <div class="intro-copy">
+                <h1 id="title">蓝奏云<span>直链解析</span></h1>
+                <p class="lead">粘贴分享链接，获取下载直链。</p>
+            </div>
+            <div class="diagram" aria-hidden="true">
+                <svg viewBox="0 0 310 194" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="164" cy="104" rx="116" ry="69" transform="rotate(-13 164 104)" fill="var(--mint)"/>
+                    <path d="M89 133a26 26 0 0 1-5-52 39 39 0 0 1 73-8 28 28 0 0 1 44 22 20 20 0 0 1-5 39H89Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M64 117c24 24 45 22 71 14 32-10 62-25 98-6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+                    <circle cx="60" cy="115" r="22" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M61 110l3-3a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0m-1 3-3 3a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <rect x="215" y="106" width="52" height="52" rx="17" fill="var(--accent)"/>
+                    <path d="M241 120v15m-5-5 5 5 5-5m-14 9v4h18v-4" stroke="var(--paper)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M246 49v12m-6-6h12M76 157v10m-5-5h10" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="workbench" aria-labelledby="form-title">
+            <h2 id="form-title">解析分享链接</h2>
+            <form id="resolver" novalidate>
+                <label for="share">分享链接</label>
+                <input id="share" type="text" placeholder="https://www.lanzouq.com/…" inputmode="url" spellcheck="false" autocomplete="off" aria-describedby="share-hint error" required>
+                <p id="share-hint" class="muted hint">可以直接粘贴带「提取码」的整段分享文字。</p>
+                <div class="form-row">
+                    <div>
+                        <label for="password">分享密码 <span class="muted">选填</span></label>
+                        <input id="password" type="password" placeholder="没有密码可留空" autocomplete="off" aria-describedby="error">
+                    </div>
+                    <button id="submit" class="primary" type="submit" disabled>解析链接 <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+            <noscript><p class="error">请启用 JavaScript 后再解析链接。</p></noscript>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+            <p id="error" class="error" role="alert"></p>
+            <button id="retry" class="retry" type="button" hidden>重试解析</button>
+            <section class="result" id="result" aria-labelledby="result-title" hidden>
+                <h3 id="result-title">下载直链</h3>
+                <p id="file-details" class="muted" hidden></p>
+                <label class="sr-only" for="direct">下载直链</label>
+                <input id="direct" type="text" readonly spellcheck="false">
+                <div class="actions">
+                    <button id="copy" type="button">复制直链</button>
+                    <a id="download" href="#" target="_blank" rel="noopener noreferrer">打开下载 ↗</a>
+                </div>
+            </section>
+        </section>
+        <footer>仅支持文件分享链接，不支持文件夹。</footer>
+    </main>
+</body>
+</html>
